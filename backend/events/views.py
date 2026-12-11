@@ -69,36 +69,33 @@ class EventSearchView(generics.ListAPIView):
     permission_classes = [AllowAny]
 
     def list(self, request, *args, **kwargs):
-
         params = request.query_params
+        start_date = params.get('start_date') or params.get('date_from')
+        end_date = params.get('end_date') or params.get('date_to')
 
-        start_date = (
-            params.get('start_date')
-            or params.get('date_from')
-        )
+        parsed_start_date = None
+        parsed_end_date = None
 
-        end_date = (
-            params.get('end_date')
-            or params.get('date_to')
-        )
-
-        # Validate date range before retrieving events
-        if start_date and end_date:
-
+        if start_date:
             parsed_start_date = parse_date(start_date)
-            parsed_end_date = parse_date(end_date)
 
-            if (
-                parsed_start_date is None
-                or parsed_end_date is None
-            ):
+            if parsed_start_date is None:
                 return Response(
-                    {"error": "Invalid date format. Use YYYY-MM-DD."},
+                    {"error": "Invalid start date. Use YYYY-MM-DD."},
                     status=status.HTTP_400_BAD_REQUEST
                 )
 
-            if parsed_start_date > parsed_end_date:
+        if end_date:
+            parsed_end_date = parse_date(end_date)
 
+            if parsed_end_date is None:
+                return Response(
+                    {"error": "Invalid end date. Use YYYY-MM-DD."},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+
+        if start_date and end_date:
+            if parsed_start_date > parsed_end_date:
                 return Response(
                     {"error": "Start date cannot be after end date."},
                     status=status.HTTP_400_BAD_REQUEST
