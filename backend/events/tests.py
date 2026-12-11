@@ -224,6 +224,15 @@ class EventSearchAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, 400)
+   
+
+     
+    def test_search_rejects_invalid_start_date(self):
+        response = self.client.get(
+            "/api/events/search?start_date=invalid-date"
+        )
+
+        self.assertEqual(response.status_code, 400)
 
 
 class EventCreateAPITests(APITestCase):
