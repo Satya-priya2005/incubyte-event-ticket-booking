@@ -55,17 +55,25 @@ incubyte-event-ticket-booking/
 │   ├── config/
 │   ├── events/
 │   ├── manage.py
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── coverage-report.txt
 ├── frontend/
 │   ├── src/
 │   ├── public/
 │   ├── package.json
 │   └── vite.config.ts
+├── screenshots/
+├── prompts/
 ├── .gitignore
 └── README.md
 ```
 
 ## Setup Instructions
+
+### Prerequisites
+- Python 3.10 or later
+- Node.js and npm
+- Git
 
 ### Backend Setup
 
@@ -88,7 +96,7 @@ cd backend
 python -m pip install -r requirements.txt
 ```
 
-5. Create a `.env` file containing your own secret key:
+5. Create a `.env` file inside the backend folder containing your own secret key:
 
 ```text
 DJANGO_SECRET_KEY=your-generated-secret-key
@@ -118,7 +126,7 @@ Backend URL: http://127.0.0.1:8000/
 
 ### Frontend Setup
 
-Open a second terminal and run:
+Open a second terminal in the project root and run:
 
 ```powershell
 cd frontend
@@ -135,20 +143,21 @@ Open the local URL displayed by Vite.
 | POST | `/api/auth/register` | Register a user |
 | POST | `/api/auth/login` | Login and obtain JWT tokens |
 | GET | `/api/events` | List upcoming events |
+| POST | `/api/events` | Create an event (admin only) |
 | GET | `/api/events/search` | Search and filter events |
 | GET | `/api/events/<id>` | Retrieve event details |
-| PUT/PATCH | `/api/events/<id>` | Update an event |
-| DELETE | `/api/events/<id>` | Delete an event |
-| POST | `/api/events/<id>/add-seats` | Add seats |
+| PUT/PATCH | `/api/events/<id>` | Update an event (admin only) |
+| DELETE | `/api/events/<id>` | Delete an event (admin only) |
+| POST | `/api/events/<id>/add-seats` | Add seats (admin only) |
 | POST | `/api/events/<id>/book` | Book tickets |
 | GET | `/api/bookings/me` | View personal bookings |
 | POST | `/api/bookings/<id>/cancel` | Cancel a booking |
 
-Event creation and management are restricted to administrators.
+Event creation and management operations are restricted to administrators.
 
 ## Running Tests
 
-From the backend folder:
+From the backend folder, run:
 
 ```powershell
 python manage.py test events
@@ -156,15 +165,36 @@ python manage.py test events
 
 ### Test Results
 
-Latest verified backend test result:
+Latest verified backend test results:
 
-- Total tests: 25
-- Passed: 25
-- Failed: 0
+- **Total tests:** 26
+- **Tests passed:** 26
+- **Tests failed:** 0
+
+All 26 backend tests passed successfully.
+
+## Code Coverage Report
+
+Backend test coverage was measured using Python Coverage.
+
+- **Total tests:** 26
+- **Total statements:** 463
+- **Statements covered:** 442
+- **Statements missed:** 21
+- **Overall code coverage:** 95%
+
+To generate the coverage report:
+
+```powershell
+coverage run manage.py test events
+coverage report -m
+```
+
+The detailed coverage report is available in `backend/coverage-report.txt`.
 
 ## Screenshots
 
-Application screenshots will be added to the `screenshots/` directory.
+Application screenshots are available in the `screenshots/` directory.
 
 ## My AI Usage
 
@@ -178,15 +208,22 @@ It helped me:
 - Improve test coverage.
 - Prepare project documentation.
 
-I reviewed and tested the code locally. The backend test suite passed all 25 tests, and the frontend production build completed successfully.
+I reviewed and tested the code locally. The backend test suite passed all 26 tests, and the frontend production build completed successfully.
 
 **Reflection:** AI assistance helped me understand unfamiliar concepts and resolve development issues. I also manually tested important user and administrator workflows.
 
 ## Git and Test-Driven Development
 
-The Git repository was initialized after the main implementation. Therefore, the original development process is not represented by a complete historical Red-Green-Refactor commit sequence.
+The Git repository was initialized after the initial implementation, so the complete original development process is not represented by a historical Red-Green-Refactor commit sequence.
 
-The current backend test suite passes all 25 tests.
+I later demonstrated a genuine TDD cycle by:
+
+1. Writing a test for invalid start-date input.
+2. Running the test and confirming it failed (RED).
+3. Updating the implementation to reject invalid dates (GREEN).
+4. Running the complete backend test suite and confirming all 26 tests passed.
+
+Future changes will follow the Red-Green-Refactor approach.
 
 ## License
 
